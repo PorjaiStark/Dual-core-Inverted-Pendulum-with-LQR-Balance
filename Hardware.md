@@ -1,6 +1,5 @@
 ---
-
-## Hardware
+# Hardware
 
 | Component | Details |
 |---|---|

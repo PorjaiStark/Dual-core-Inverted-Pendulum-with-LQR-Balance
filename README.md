@@ -24,21 +24,21 @@ It drives the motor to **swing the pendulum up** from the hanging-down position,
 ## System Architecture
 
 ```
-                     ┌──────────────────────── PICO RP2040 ────────────────────────┐
+                     ┌──────────────────────── PICO RP2040 ─────────────────────────┐
                      │                                                              │
    ┌──────────┐      │   ┌─────────┐    ┌──────────────┐   ┌──────────┐   ┌───────┐ │
    │ ENCODER1 │─PIO1─┼──▶│         │    │              │   │  Global  │   │       │ │
    │  (arm)   │      │   │ CORE 1  │───▶│  Calculate   │──▶│  STATE   │◀─▶│ CORE 0│ │
    ├──────────┤      │   │  1 kHz  │    │ LQR/SWINGUP  │   │ (shared  │   │ telem │ │
    │ ENCODER2 │─PIO2─┼──▶│  timer  │    │ + drive motor│   │  vars)   │   │ + cmd │ │
-   │ (pendulum)      │   └─────────┘    └──────┬───────┘   └──────────┘   └───┬───┘ │
-   └────▲─────┘      │                         │                             │     │
-        │            └─────────────────────────┼─────────────────────────────┼─────┘
-        │                                       ▼                             ▼
-   ┌────┴────────────────────┐            ┌──────────┐                  ┌───────────┐
-   │   PLANT                  │            │ DC MOTOR │                  │   WEB     │
-   │  DC motor + 2x encoder   │◀───────────│  driver  │                  │ STREAMLIT │
-   └──────────────────────────┘            └──────────┘                  └───────────┘
+   │ (pendulum)      │   └─────────┘    └──────┬───────┘   └──────────┘   └──┬────┘ │
+   └────▲─────┘      │                         │                             │      │
+        │            └─────────────────────────┼─────────────────────────────┼──────┘
+        │                                      ▼                             ▼
+   ┌────┴────────────────────┐           ┌──────────┐                  ┌───────────┐
+   │   PLANT                 │           │ DC MOTOR │                  │   WEB     │
+   │  DC motor + 2x encoder  │◀───────── │  driver  │                  │ STREAMLIT │
+   └─────────────────────────┘           └──────────┘                  └───────────┘
 ```
 
 - **Core 1** — reads encoders → estimates state (angles/velocities) → selects LQR or Swing-up → drives the motor (1 kHz loop)
