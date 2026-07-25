@@ -1,4 +1,3 @@
----
 # Hardware
 
 | Component | Details |
